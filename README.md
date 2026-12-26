@@ -30,7 +30,7 @@ The model was trained on 15 features (one-hot encoded categoricals) in this orde
 | Max HR | Maximum heart rate achieved |
 | Exercise Angina | Exercise-induced angina (`Y` / `N`) |
 | Oldpeak | ST depression induced by exercise |
-| ST Slope | Slope of the peak exercise ST segment (`UP`, `Flat`, `Down`) |
+| ST Slope | Slope of the peak exercise ST segment (`Up`, `Flat`, `Down`) |
 
 ## Project Structure
 
@@ -46,7 +46,7 @@ The model was trained on 15 features (one-hot encoded categoricals) in this orde
 
 ## Run Locally
 
-**Prerequisites:** Python 3.9+ and `pip`.
+**Prerequisites:** Python 3.11+ and `pip`.
 
 1. Clone the repository and enter the folder:
    ```bash
@@ -80,11 +80,12 @@ Then open the URL shown in the terminal (usually `http://localhost:8501`).
 1. Push this repository to GitHub.
 2. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
 3. Click **New app**, select the repo, branch (`main`), and main file (`app.py`).
-4. Click **Deploy**. Dependencies are installed from `requirements.txt`.
+4. In **Advanced settings**, pick a supported Python version (e.g. 3.12). Community Cloud does not read `runtime.txt` or `.python-version`.
+5. Click **Deploy**. Dependencies are installed from `requirements.txt`.
 
 ## Notes
 
-- The `.pkl` artifacts were created with scikit-learn 1.6.1, so `scikit-learn==1.6.1` is pinned in `requirements.txt` for compatibility.
+- The `.pkl` artifacts were saved with scikit-learn 1.6.1 and load cleanly on current scikit-learn releases. `scikit-learn` is intentionally unpinned so Community Cloud can install a wheel matching its Python version instead of compiling an old release from source.
 - The model expects the exact feature columns listed above; keep `heart_columns.pkl`, `heart_scaler.pkl`, and `knn_heart_model.pkl` alongside `app.py`.
 
 ## License
